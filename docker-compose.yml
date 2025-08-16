@@ -1,0 +1,19 @@
+# Specifies the version of the Docker Compose file format.
+# Version '3.8' is a recent and stable version.
+version: '3.8'
+
+# Defines the services (containers) that make up your application.
+services:
+  # Defines a service named 'web'. You can name this anything you like.
+  web:
+    # Tells Docker Compose to build an image from the Dockerfile in the current directory ('.').
+    build: .
+    # Maps port 8080 on your local machine to port 80 inside the container.
+    # This lets you access the Apache server by going to http://localhost:8080.
+    ports:
+      - "8080:80"
+    # Mounts the current directory from your host machine into the container's web root.
+    # This is great for development, as any changes you make to your PHP file
+    # will be immediately reflected in the container without needing to rebuild the image.
+    volumes:
+      - .:/var/www/html

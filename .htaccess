@@ -1,0 +1,16 @@
+# Turn on the URL rewriting engine
+RewriteEngine On
+
+# --- Rule to remove .php extension ---
+
+# Condition: Check if the request is NOT for an existing file
+RewriteCond %{REQUEST_FILENAME} !-f
+# Condition: Check if the request is NOT for an existing directory
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Rule: If the conditions are met, internally redirect the request
+# to the same filename with a .php extension.
+# For example, a request for "todolist" will be served by "todolist.php".
+# [NC] means "no case" (case-insensitive).
+# [L] means this is the last rule to be processed.
+RewriteRule ^([^/]+)/?$ $1.php [NC,L]
